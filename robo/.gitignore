@@ -1,0 +1,14 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+credentials.json
+token.json
+estado/
+saida/logs/
+*.log
+*.log.*
+.DS_Store
+.vscode/
