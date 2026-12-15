@@ -28,13 +28,13 @@ ORDEM_TUDO = ("lote", "catalogo", "faturas", "erp", "portal", "email")
 
 COMANDOS: dict[str, Acao] = {
     "config": lambda c, _e, _l: exibir_configuracao(c),
-    "lote": lambda c, _e, l: executar_lotes(c, l),
-    "desktop": lambda c, e, l: executar_desktop(c, e, l),
-    "catalogo": lambda c, _e, l: executar_catalogo(c, l),
-    "faturas": lambda c, _e, l: executar_faturas(c, l),
-    "erp": lambda c, e, l: executar_erp(c, e, l),
-    "portal": lambda c, e, l: executar_portal(c, e, l),
-    "email": lambda c, _e, l: executar_email(c, l),
+    "lote": lambda c, _e, log: executar_lotes(c, log),
+    "desktop": lambda c, e, log: executar_desktop(c, e, log),
+    "catalogo": lambda c, _e, log: executar_catalogo(c, log),
+    "faturas": lambda c, _e, log: executar_faturas(c, log),
+    "erp": lambda c, e, log: executar_erp(c, e, log),
+    "portal": lambda c, e, log: executar_portal(c, e, log),
+    "email": lambda c, _e, log: executar_email(c, log),
 }
 
 
@@ -64,6 +64,7 @@ def executar_comando(
     except Exception as exc:
         logger.error("Falha na etapa '%s': %s", nome, exc)
         return 1
+
 
 OPCOES_MENU = [
     ("1", "config", "Exibir configuracao carregada"),
